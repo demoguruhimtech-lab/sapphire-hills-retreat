@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Hotel Sapphire Inn website structure
+
+Keep the hotel's entire public experience on `/`, using same-page sections instead of extra content routes, to preserve its requested single-page visitor journey. Keep the supplied hotel photographs as ordinary local image files and import them directly into React, rather than adding remote or JSON-driven image references, as required by the owner.
