@@ -82,10 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Hotel Sapphire Inn | Bhimtal, Uttarakhand" },
-      { name: "description", content: "A peaceful hillside hotel in Bhimtal, with valley views, warm hospitality, and comfortable mountain stays." },
+      {
+        name: "description",
+        content:
+          "A peaceful hillside hotel in Bhimtal, with valley views, warm hospitality, and comfortable mountain stays.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Hotel Sapphire Inn | Bhimtal, Uttarakhand" },
-      { property: "og:description", content: "Discover a peaceful hillside stay in Mehragaon Hills, Bhimtal." },
+      {
+        property: "og:description",
+        content: "Discover a peaceful hillside stay in Mehragaon Hills, Bhimtal.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

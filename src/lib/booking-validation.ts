@@ -44,9 +44,19 @@ export function createBookingSchema(today = currentLocalDate()) {
         ),
       checkIn: z.iso.date("Choose a valid check-in date."),
       checkOut: z.iso.date("Choose a valid check-out date."),
-      adults: z.coerce.number().int("Enter a whole number.").min(1, "At least one adult is required.").max(20, "Please contact us for larger groups."),
-      children: z.coerce.number().int("Enter a whole number.").min(0, "Use zero if no children are travelling.").max(20, "Please contact us for larger groups."),
-      accommodation: z.enum(accommodationOptions, { error: "Please choose an accommodation option." }),
+      adults: z.coerce
+        .number()
+        .int("Enter a whole number.")
+        .min(1, "At least one adult is required.")
+        .max(20, "Please contact us for larger groups."),
+      children: z.coerce
+        .number()
+        .int("Enter a whole number.")
+        .min(0, "Use zero if no children are travelling.")
+        .max(20, "Please contact us for larger groups."),
+      accommodation: z.enum(accommodationOptions, {
+        error: "Please choose an accommodation option.",
+      }),
       message: z.string().trim().max(1000, "Your message must be 1,000 characters or fewer."),
     })
     .superRefine((booking, context) => {

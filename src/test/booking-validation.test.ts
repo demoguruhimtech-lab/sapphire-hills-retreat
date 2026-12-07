@@ -25,14 +25,16 @@ describe("booking enquiry validation", () => {
     const result = schema.safeParse({ ...validBooking, checkIn: "2026-12-06" });
 
     expect(result.success).toBe(false);
-    if (!result.success) expect(result.error.issues.some((issue) => issue.path[0] === "checkIn")).toBe(true);
+    if (!result.success)
+      expect(result.error.issues.some((issue) => issue.path[0] === "checkIn")).toBe(true);
   });
 
   it("requires check-out to be later than check-in", () => {
     const result = schema.safeParse({ ...validBooking, checkOut: "2026-12-10" });
 
     expect(result.success).toBe(false);
-    if (!result.success) expect(result.error.issues.some((issue) => issue.path[0] === "checkOut")).toBe(true);
+    if (!result.success)
+      expect(result.error.issues.some((issue) => issue.path[0] === "checkOut")).toBe(true);
   });
 
   it("encodes a complete enquiry for the supplied hotel WhatsApp number", () => {
